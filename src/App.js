@@ -1,23 +1,27 @@
-import logo from './logo.svg';
-import './App.css';
+import { useState } from "react";
+import "./App.css";
 
-function App() {
+import Navbar from "./components/Navbar";
+import Home from "./pages/Home";
+import Cart from "./pages/Cart";
+import Checkout from "./pages/Checkout";
+import Contact from "./pages/Contact";
+
+function App(){
+
+  const [page,setPage] = useState("home");
+  const [cart,setCart] = useState([]);
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div>
+
+      <Navbar setPage={setPage} cart={cart}/>
+
+      {page==="home" && <Home cart={cart} setCart={setCart}/>}
+      {page==="cart" && <Cart cart={cart} setPage={setPage}/>}
+      {page==="checkout" && <Checkout cart={cart} setCart={setCart} setPage={setPage}/>}
+      {page==="contact" && <Contact/>}
+
     </div>
   );
 }
